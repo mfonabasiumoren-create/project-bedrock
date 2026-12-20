@@ -1,0 +1,57 @@
+# --------------------------------------------------
+# Terraform
+# --------------------------------------------------
+
+.terraform/
+.terraform-emulator/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+tfplan
+
+# Local Terraform configuration and overrides
+terraform/emulator_override.tf
+terraform/*.auto.tfvars
+terraform/*.tfvars
+
+# --------------------------------------------------
+# AWS credentials and local configuration
+# --------------------------------------------------
+
+.aws/
+**/emulator_credentials
+**/ca.pem
+**/truststore.p12
+
+# --------------------------------------------------
+# Environment files and secrets
+# --------------------------------------------------
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.auto.tfvars
+
+# --------------------------------------------------
+# Operating system and editor files
+# --------------------------------------------------
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Root-level local emulator override
+/emulator_override.tf
+
+# Temporary upstream source clone
+/microservices-demo-v0.10.7/
+
+# Local configuration backup
+/terraform/providers.tf.pre-account-id-fix.bak
+/terraform/iam.tf.pre-role-separation.bak

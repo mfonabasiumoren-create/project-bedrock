@@ -1,0 +1,80 @@
+﻿{
+    "Version":  "2012-10-17",
+    "Statement":  [
+                      {
+                          "Sid":  "ReadProjectInfrastructure",
+                          "Effect":  "Allow",
+                          "Action":  [
+                                         "ec2:Describe*",
+                                         "eks:Describe*",
+                                         "eks:List*",
+                                         "ecr:Describe*",
+                                         "ecr:List*",
+                                         "elasticache:Describe*",
+                                         "elasticache:List*",
+                                         "secretsmanager:DescribeSecret",
+                                         "secretsmanager:ListSecrets",
+                                         "secretsmanager:GetResourcePolicy",
+                                         "budgets:ViewBudget",
+                                         "budgets:DescribeBudget",
+                                         "sts:GetCallerIdentity",
+                                         "ecr:GetLifecyclePolicy",
+                                         "iam:GetRole",
+                                         "iam:ListRoleTags",
+                                         "iam:ListAttachedRolePolicies",
+                                         "iam:GetPolicy",
+                                         "iam:GetPolicyVersion",
+                                         "iam:ListPolicyTags",
+                                         "iam:GetUser",
+                                         "iam:ListUserTags",
+                                         "iam:ListAttachedUserPolicies",
+                                         "iam:GetOpenIDConnectProvider",
+                                         "iam:ListOpenIDConnectProviderTags"
+                                     ],
+                          "Resource":  "*"
+                      },
+                      {
+                          "Sid":  "ReadTerraformState",
+                          "Effect":  "Allow",
+                          "Action":  [
+                                         "s3:GetObject"
+                                     ],
+                          "Resource":  "arn:aws:s3:::bedrock-tfstate-altsoebar0260294/project-bedrock/terraform.tfstate"
+                      },
+                      {
+                          "Sid":  "ManageTerraformLockfile",
+                          "Effect":  "Allow",
+                          "Action":  [
+                                         "s3:GetObject",
+                                         "s3:PutObject",
+                                         "s3:DeleteObject"
+                                     ],
+                          "Resource":  "arn:aws:s3:::bedrock-tfstate-altsoebar0260294/project-bedrock/terraform.tfstate.tflock"
+                      },
+                      {
+                          "Effect":  "Allow",
+                          "Sid":  "ListProjectTerraformState",
+                          "Resource":  "arn:aws:s3:::bedrock-tfstate-altsoebar0260294",
+                          "Condition":  {
+                                            "StringLike":  {
+                                                               "s3:prefix":  [
+                                                                                 "project-bedrock/",
+                                                                                 "project-bedrock/*"
+                                                                             ]
+                                                           }
+                                        },
+                          "Action":  [
+                                         "s3:ListBucket"
+                                     ]
+                      },
+                      {
+                          "Effect":  "Allow",
+                          "Sid":  "ReadTerraformBucketMetadata",
+                          "Resource":  "arn:aws:s3:::bedrock-tfstate-altsoebar0260294",
+                          "Action":  [
+                                         "s3:GetBucketLocation",
+                                         "s3:GetBucketVersioning"
+                                     ]
+                      }
+                  ]
+}
