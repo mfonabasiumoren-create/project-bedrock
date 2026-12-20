@@ -5,6 +5,8 @@
 locals {
   github_repository = "mfonabasiumoren-create/project-bedrock"
   github_oidc_aud   = "sts.amazonaws.com"
+
+  github_repository_immutable = "repo:mfonabasiumoren-create@279785411/project-bedrock@1492723826"
 }
 
 # --------------------------------------------------
@@ -25,7 +27,7 @@ resource "aws_iam_role" "terraform_plan" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = local.github_oidc_aud
-          "token.actions.githubusercontent.com:sub" = "repo:${local.github_repository}:pull_request"
+          "token.actions.githubusercontent.com:sub" = "${local.github_repository_immutable}:pull_request"
         }
       }
     }]
@@ -55,7 +57,7 @@ resource "aws_iam_role" "terraform_apply" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = local.github_oidc_aud
-          "token.actions.githubusercontent.com:sub" = "repo:${local.github_repository}:environment:production"
+          "token.actions.githubusercontent.com:sub" = "${local.github_repository_immutable}:environment:production"
         }
       }
     }]
@@ -85,7 +87,7 @@ resource "aws_iam_role" "ecr_build" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = local.github_oidc_aud
-          "token.actions.githubusercontent.com:sub" = "repo:${local.github_repository}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "${local.github_repository_immutable}:ref:refs/heads/main"
         }
       }
     }]
@@ -117,7 +119,7 @@ resource "aws_iam_role" "app_deploy" {
           "token.actions.githubusercontent.com:aud" = local.github_oidc_aud
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:${local.github_repository}:*"
+          "token.actions.githubusercontent.com:sub" = "${local.github_repository_immutable}:*"
         }
       }
     }]
