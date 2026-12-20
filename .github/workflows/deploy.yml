@@ -58,7 +58,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_ECR_BUILD_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Get AWS account ID
@@ -92,7 +92,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_APP_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Setup Terraform
@@ -134,7 +134,7 @@ jobs:
             --set clusterName="$CLUSTER_NAME" \
             --set region="$AWS_REGION" \
             --set vpcId="$VPC_ID" \
-            --set serviceAccount.create=true \
+            --set serviceAccount.create=false \
             --set serviceAccount.name=aws-load-balancer-controller \
             --wait --timeout 10m
 

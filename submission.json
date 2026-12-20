@@ -1,7 +1,7 @@
-{
-  "student_id": "ALT/SOE/BAR/026/0294",
-  "full_name": "Mfonabasi Idara Umoren",
-  "aws_account_id": "932617936522",
-  "github_repo": "https://github.com/mfonabasiumoren-create/project-bedrock",
-  "store_url": ""
+﻿{
+    "student_id":  "ALT/SOE/BAR/026/0294",
+    "full_name":  "Mfonabasi Idara Umoren",
+    "aws_account_id":  "932617936522",
+    "github_repo":  "https://github.com/mfonabasiumoren-create/project-bedrock",
+    "store_url":  "http://k8s-onlinebo-boutique-acadca723c-158401586.us-east-1.elb.amazonaws.com"
 }

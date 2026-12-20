@@ -33,22 +33,7 @@ output "redis_secret_name" {
   value       = aws_secretsmanager_secret.cart_redis.name
 }
 
-output "terraform_plan_role_arn" {
-  description = "ARN of the GitHub Actions Terraform plan role."
-  value       = aws_iam_role.terraform_plan.arn
-}
-
-output "terraform_apply_role_arn" {
-  description = "ARN of the GitHub Actions Terraform apply role."
-  value       = aws_iam_role.terraform_apply.arn
-}
-
-output "ecr_build_role_arn" {
-  description = "ARN of the GitHub Actions ECR build role."
-  value       = aws_iam_role.ecr_build.arn
-}
-
-output "app_deploy_role_arn" {
-  description = "ARN of the assessment-required GitHub Actions role."
+output "github_actions_role_arn" {
+  description = "ARN of the GitHub Actions deployment role."
   value       = aws_iam_role.app_deploy.arn
 }
